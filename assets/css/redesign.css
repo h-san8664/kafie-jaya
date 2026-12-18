@@ -1,0 +1,269 @@
+/*!
+ * Kafie Indonesia — visual redesign layer.
+ * Loaded AFTER assets/css/main.css on every page, so it only overrides.
+ * Palette and type are tuned for readability (WCAG AA contrast for text).
+ */
+
+/* ---------- Design tokens ---------- */
+:root {
+  --kafie-espresso: #3b2418;
+  --kafie-roast: #7a3f2e;      /* headings + primary brand, AA on white */
+  --kafie-gold: #a8642a;       /* accent for buttons/links (AA on white) */
+  --kafie-gold-soft: #f3e6d6;
+  --kafie-cream: #fbf6f0;
+  --kafie-ink: #2f2a27;
+  --kafie-muted: #5f544d;
+  --kafie-line: #eadfd3;
+  --kafie-radius: 16px;
+  --kafie-shadow: 0 10px 30px rgba(59, 36, 24, 0.08);
+  --kafie-shadow-hover: 0 18px 40px rgba(59, 36, 24, 0.16);
+
+  --default-font: "Roboto", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --heading-font: "Poppins", system-ui, sans-serif;
+  --nav-font: "Poppins", system-ui, sans-serif;
+
+  --background-color: #ffffff;
+  --default-color: var(--kafie-ink);
+  --heading-color: var(--kafie-espresso);
+  --accent-color: var(--kafie-gold);
+  --surface-color: #ffffff;
+  --nav-color: var(--kafie-ink);
+  --nav-hover-color: var(--kafie-gold);
+  --nav-mobile-background-color: var(--kafie-espresso);
+}
+
+body {
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--kafie-ink);
+  background: #ffffff;
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: var(--heading-font);
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+a { color: var(--kafie-gold); text-decoration: none; }
+a:hover { color: var(--kafie-roast); }
+
+/* Keyboard focus that is visible on every background */
+:focus-visible {
+  outline: 3px solid var(--kafie-gold);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ---------- Header & navigation ---------- */
+.header {
+  background: rgba(255, 255, 255, 0.97);
+  box-shadow: 0 1px 0 var(--kafie-line);
+  backdrop-filter: saturate(140%) blur(8px);
+  padding: 14px 0;
+}
+.header .logo h1,
+.header .logo .sitename { color: var(--kafie-espresso); font-weight: 700; }
+
+.navmenu a,
+.navmenu a:focus {
+  color: var(--kafie-ink);
+  font-weight: 500;
+  font-size: 15px;
+  padding: 8px 14px;
+  border-radius: 999px;
+}
+.navmenu a:hover,
+.navmenu .active,
+.navmenu .active:focus {
+  color: var(--kafie-roast);
+  background: var(--kafie-gold-soft);
+}
+
+.mobile-nav-toggle { color: var(--kafie-espresso); }
+
+/* Hero text must stay readable over photography: darken the photo itself
+   (::after holds the image; ::before is only a decorative tint). */
+.hero::after {
+  background:
+    linear-gradient(90deg, rgba(40, 22, 14, 0.82) 0%, rgba(40, 22, 14, 0.5) 55%, rgba(40, 22, 14, 0.3) 100%),
+    url("../img/Export from Indonesia.png") center top / cover no-repeat !important;
+}
+.hero h2 {
+  color: #ffffff;
+  font-family: var(--heading-font);
+  font-weight: 700;
+  font-size: clamp(2rem, 4.2vw, 3.4rem);
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35);
+}
+.hero p {
+  color: #ffffff;
+  font-size: 1.125rem;
+  max-width: 640px;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.35);
+}
+
+/* Buttons */
+.btn-get-started,
+.hero .btn-get-started {
+  display: inline-block;
+  background: var(--kafie-gold);
+  color: #ffffff;
+  border: 2px solid var(--kafie-gold);
+  border-radius: 999px;
+  padding: 12px 30px;
+  font-family: var(--heading-font);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  box-shadow: 0 8px 20px rgba(168, 100, 42, 0.35);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.btn-get-started:hover,
+.hero .btn-get-started:hover {
+  background: var(--kafie-roast);
+  border-color: var(--kafie-roast);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* ---------- Sections ---------- */
+.section,
+.features,
+.featured-services {
+  padding: clamp(56px, 8vw, 96px) 0;
+}
+.section-title h2 {
+  font-size: clamp(1.75rem, 3vw, 2.4rem);
+  font-weight: 700;
+  color: var(--kafie-espresso);
+}
+.section-title h2::before,
+.section-title h2::after { display: none; }
+.section-title p {
+  color: var(--kafie-muted);
+  max-width: 760px;
+  margin: 12px auto 0;
+}
+
+/* Featured service cards */
+.featured-services .service-item {
+  background: #ffffff;
+  border: 1px solid var(--kafie-line);
+  border-radius: var(--kafie-radius);
+  box-shadow: var(--kafie-shadow);
+  padding: 32px 26px;
+  height: 100%;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.featured-services .service-item:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--kafie-shadow-hover);
+}
+.featured-services .service-item h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+.featured-services .service-item p {
+  color: var(--kafie-muted);
+  font-size: 0.95rem;
+}
+
+/* Feature rows (coconut, coffee, cocoa, garlic) */
+.features-item img {
+  border-radius: var(--kafie-radius);
+  box-shadow: var(--kafie-shadow);
+  width: 100%;
+  object-fit: cover;
+}
+.features-item h3 {
+  font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+.features-item ul li {
+  margin-bottom: 10px;
+  color: var(--kafie-muted);
+}
+.features-item ul i { color: var(--kafie-gold); }
+.features-item + .features-item { margin-top: clamp(40px, 6vw, 72px); }
+
+/* ---------- Footer ---------- */
+.footer {
+  background: var(--kafie-espresso);
+  color: #f4ebe2;
+  padding-top: 56px;
+}
+.footer h4 {
+  color: #f1d3ad;
+  font-family: var(--heading-font);
+  font-weight: 600;
+}
+.footer .sitename { color: #ffffff; font-family: var(--heading-font); font-weight: 700; }
+.footer .footer-contact p,
+.footer p { color: #e6d9cc; }
+.footer a { color: #f1d3ad; }
+.footer a:hover { color: #ffffff; }
+.footer .social-links a {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 8px;
+}
+.footer .social-links a:hover {
+  background: var(--kafie-gold);
+  border-color: var(--kafie-gold);
+}
+.footer .copyright {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  margin-top: 40px;
+  padding: 20px 0;
+  color: #cbb9a8;
+  font-size: 0.9rem;
+}
+
+/* ---------- Forms ---------- */
+.php-email-form input.form-control,
+.php-email-form textarea.form-control {
+  border: 1px solid var(--kafie-line);
+  border-radius: 12px;
+  padding: 12px 16px;
+  background: #ffffff;
+}
+.php-email-form input.form-control:focus,
+.php-email-form textarea.form-control:focus {
+  border-color: var(--kafie-gold);
+  box-shadow: 0 0 0 3px rgba(168, 100, 42, 0.2);
+}
+.php-email-form button[type=submit] {
+  background: var(--kafie-gold);
+  color: #ffffff;
+  border-radius: 999px;
+  padding: 12px 34px;
+  border: 0;
+  font-family: var(--heading-font);
+  font-weight: 600;
+}
+.php-email-form button[type=submit]:hover { background: var(--kafie-roast); }
+
+/* ---------- Motion & responsive ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (max-width: 1199px) {
+  .mobile-nav-active .navmenu a { color: #ffffff; }
+  .mobile-nav-active .navmenu .active { background: rgba(255, 255, 255, 0.15); color: #ffffff; }
+}
+
+@media (max-width: 768px) {
+  .hero p { font-size: 1rem; }
+  .featured-services .service-item { padding: 26px 22px; }
+}
