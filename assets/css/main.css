@@ -623,6 +623,12 @@ h6 {
   margin-bottom: 5px;
 }
 
+.footer .footer-contact p a {
+  color: inherit;
+  font: inherit;
+  letter-spacing: normal;
+}
+
 .footer .copyright {
   padding: 25px 0;
   border-top: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);
